@@ -114,6 +114,7 @@ def main():
     draw.text((117, 23), "Catmull-Rom interpolator", fill="black", font=h1)
     draw.text((187, 85), "written and rendered from scratch", fill="black", font=h2)
     draw.text((447, 125), "using NumPy and Pillow", fill="black", font=h2)
+    draw.text((432, 182), "by Harry Su", fill="black", font=h2)
 
     img.save(filename)
 
