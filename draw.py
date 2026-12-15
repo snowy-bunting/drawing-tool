@@ -85,7 +85,7 @@ def main():
     for point in test_raw:
         # scaled up and shifted horizontally for visibility
         # vertically inverted so y = 0 is at the bottom of the image
-        test_points.append((point[0] * 200 + 825, height - point[1] * 200))
+        test_points.append((point[0] * 230 + 805, height - point[1] * 230))
     # plot out three curves with alpha = 0, 0.5, and 1 for demo purposes
     draw_curve(draw, test_points, "green", 0)
     draw_curve(draw, test_points, "blue", 0.5)
@@ -94,20 +94,21 @@ def main():
     for point in test_points:
         draw.circle(point, radius=6, fill="black")
     # co-ordinate labels have to be manually entered to avoid overlaps with graph lines and visibility issues
-    draw.text((840, 365), f"{test_points[0]}", fill="black", font=p)
-    draw.text((705, 265), f"{test_points[1]}", fill="black", font=p)
-    draw.text((990, 65), f"{test_points[2]}", fill="black", font=p)
-    draw.text((1155, 65), f"{test_points[3]}", fill="black", font=p)
-    draw.text((1435, 325), f"{test_points[4]}", fill="black", font=p)
-    draw.text((1310, 365), f"{test_points[5]}", fill="black", font=p)
+    draw.text((820, 365), f"{test_points[0]}", fill="black", font=p)
+    draw.text((685, 250), f"{test_points[1]}", fill="black", font=p)
+    draw.text((1013, 20), f"{test_points[2]}", fill="black", font=p)
+    draw.text((1183, 20), f"{test_points[3]}", fill="black", font=p)
+    draw.text((1360, 335), f"{test_points[4]}", fill="black", font=p)
+    draw.text((1380, 365), f"{test_points[5]}", fill="black", font=p)
 
     # draw a key
-    draw.rectangle([(1033, 249), (1053, 269)], fill="green", outline="black", width=2)
-    draw.text((1068, 244), "uniform", fill="black", font=p)
-    draw.rectangle([(1033, 282), (1053, 302)], fill="blue", outline="black", width=2)
-    draw.text((1068, 277), "centripetal", fill="black", font=p)
-    draw.rectangle([(1033, 315), (1053, 335)], fill="red", outline="black", width=2)
-    draw.text((1068, 310), "chordal", fill="black", font=p)
+    draw.text((1053, 201), "alpha values:", fill="black", font=p)
+    draw.rectangle([(1068, 239), (1088, 259)], fill="green", outline="black", width=2)
+    draw.text((1103, 234), "uniform (0)", fill="black", font=p)
+    draw.rectangle([(1068, 272), (1088, 292)], fill="blue", outline="black", width=2)
+    draw.text((1103, 267), "centripetal (0.5)", fill="black", font=p)
+    draw.rectangle([(1068, 305), (1088, 325)], fill="red", outline="black", width=2)
+    draw.text((1103, 300), "chordal (1)", fill="black", font=p)
 
     # caption the image
     draw.text((117, 23), "Catmull-Rom interpolator", fill="black", font=h1)

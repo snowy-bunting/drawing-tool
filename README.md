@@ -4,9 +4,11 @@
 
 Welcome!
 
+This Python tool accepts any number of co-ordinates on a graph and draws a smooth, curved line through all of them, in the order they were given. It has a variable named alpha, which can be adjusted to make the curve tighter or looser.
+
 I'm making this software partly because I wanted to learn how to combine my love for drawing with my love for programming, and partly because I wanted a LinkedIn banner that actually shows people what I can do.
 
-My end goal is to create a tool that can generate respectable hand-drawn like images, with:
+My end goal is to create a tool that can generate respectable hand-drawn style images, including:
 - realistic pen or pencil strokes
 - blended watercolour or pencil shading
 - overlaid paper grain
@@ -64,7 +66,7 @@ Open `draw.py` and find the following code (around lines 64-77):
 
 Delete the triple quotes (""") on the first and last lines of the code block.
 
-Run `python draw.py` into the terminal to see it automatically generate a curved line that runs through 10 randomised points. You can run it repeatedly to generate a new line through a new set of randomised points.
+Run `python draw.py` in the terminal to see it automatically generate a curved line through a set of ten randomised points. You can run it repeatedly to keep generating new lines through new sets of randomised points.
 
 4. Play around!
 
@@ -75,8 +77,8 @@ You can use `draw_grid()` and `draw_curve()` to test out the functions I've writ
 ```python
 # draw_grid(draw, img, int_for_space_between_grid_lines, (R,G,B))
 draw_grid(draw, img, 50, (0,0,0))
-# draw_curve(draw, [list of tuples representing co-ordinates])
-draw_curve(draw, [(0, 0), (50, 175), (175, 50), (100, 100)])
+# draw_curve(draw, [list of tuples representing co-ordinates], (R,G,B), alpha_as_a_decimal_between_0_and_1)
+draw_curve(draw, [(0, 0), (50, 175), (175, 50), (200, 200)], (255,0,0), 0.25)
 ```
 
 ## In development
