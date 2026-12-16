@@ -50,7 +50,7 @@ def draw_curve(draw, control_points, fill="black", width=8, alpha=0.5, steps=500
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("image_filename", nargs="?", default="test.png", help="Name of file the generated image will export to")
+    parser.add_argument("image_filename", nargs="?", default="output/test.png", help="Name of file the generated image will export to")
     args = parser.parse_args()
     filename = args.image_filename
 

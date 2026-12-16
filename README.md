@@ -1,6 +1,6 @@
 # (WIP) Drawing software for custom images
 
-![Example output: alternate parameterisations in Catmull-Rom splining](./banner.png)
+![Example output: alternate parameterisations in Catmull-Rom splining](./assets/banner.png)
 
 Welcome!
 
@@ -34,13 +34,13 @@ cd drawing-tool
 pip install -r requirements.txt
 ```
 
-2. Run the script (defaults to 'test.png' for export filename)
+2. Run the script (defaults to 'output/test.png' for export filename)
 
 Running the script as-is should produce the image at the top of this README.md file.
 
 ```bash
 python draw.py
-python draw.py custom_output.png
+python draw.py output/custom_output.png
 ```
 
 3. Edit the script
@@ -64,15 +64,19 @@ Open `draw.py` and find the following code (around lines 64-77):
     """
 ```
 
-Delete the triple quotes (""") on the first and last lines of the code block.
+Delete the triple quotes `"""` on the first and last lines of the code block.
 
-Run `python draw.py` in the terminal to see it automatically generate a curved line through a set of ten randomised points. You can run it repeatedly to keep generating new lines through new sets of randomised points.
+Run `python draw.py` in the terminal to see it automatically generate a curved line through a set of ten randomised points. You can run it repeatedly to keep generating new lines through new points.
 
-You should see something like this:
+Here are my favourite examples of some of these randomly generated lines. The black dots are the control points that the curve had to pass through.
 
-![Example output: smooth curve passing through ten random points](./example_test.png)
+![Example output 1: smooth curve passing through ten random points](./assets/example1.png)
 
-The black dots are the randomly generated points that the curve was made to pass through.
+![Example output 2: smooth curve passing through ten random points](./assets/example2.png)
+
+![Example output 3: smooth curve passing through ten random points](./assets/example3.png)
+
+![Example output 4: smooth curve passing through ten random points](./assets/example4.png)
 
 4. Play around!
 
