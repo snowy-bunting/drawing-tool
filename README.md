@@ -77,8 +77,8 @@ You can use `draw_grid()` and `draw_curve()` to test out the functions I've writ
 ```python
 # draw_grid(draw, img, int_for_space_between_grid_lines, (R,G,B))
 draw_grid(draw, img, 50, (0,0,0))
-# draw_curve(draw, [list of tuples representing co-ordinates], (R,G,B), alpha_as_a_decimal_between_0_and_1)
-draw_curve(draw, [(0, 0), (50, 175), (175, 50), (200, 200)], (255,0,0), 0.25)
+# draw_curve(draw, [list of tuples representing co-ordinates], (R,G,B), int_for_stroke_width, alpha_as_a_decimal_between_0_and_1)
+draw_curve(draw, [(0, 0), (50, 175), (175, 50), (200, 200)], (255,0,0), 3, 0.25)
 ```
 
 ## In development

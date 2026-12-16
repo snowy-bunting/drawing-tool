@@ -32,7 +32,7 @@ def calculate_curve(p0, p1, p2, p3, alpha=0.5, steps=100):
     points = cubic_bezier_equation(t, b0, b1, b2, b3)
     return [tuple(pt) for pt in points.tolist()] # revert to tuples for type predictability
 
-def draw_curve(draw, control_points, fill="black", alpha=0.5, steps=100):
+def draw_curve(draw, control_points, fill="black", width=4, alpha=0.5, steps=100):
     if len(control_points) < 2: # we need at least 2 points to draw a curve between them
         return
     points = list(control_points) # create new variable to avoid mutating control_points
@@ -46,7 +46,7 @@ def draw_curve(draw, control_points, fill="black", alpha=0.5, steps=100):
         arc_points = calculate_curve(p0, p1, p2, p3, alpha, steps=steps)
         curve_points += arc_points
     # draw all points together to smoothly join the arcs with joint="curve"
-    draw.line(curve_points, fill=fill, width=4, joint="curve")
+    draw.line(curve_points, fill=fill, width=width, joint="curve")
 
 def main():
     parser = argparse.ArgumentParser()
@@ -87,9 +87,9 @@ def main():
         # vertically inverted so y = 0 is at the bottom of the image
         test_points.append((point[0] * 230 + 805, height - point[1] * 230))
     # plot out three curves with alpha = 0, 0.5, and 1 for demo purposes
-    draw_curve(draw, test_points, "green", 0)
-    draw_curve(draw, test_points, "blue", 0.5)
-    draw_curve(draw, test_points, "red", 1)
+    draw_curve(draw, test_points, "green", 6, 0, 1000)
+    draw_curve(draw, test_points, "blue", 6, 0.5, 1000)
+    draw_curve(draw, test_points, "red", 6, 1, 1000)
     # mark where the original control points were
     for point in test_points:
         draw.circle(point, radius=6, fill="black")
