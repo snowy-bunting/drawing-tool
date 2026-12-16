@@ -2,12 +2,12 @@ import argparse
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-def draw_grid(draw, img, interval=100, fill="black"):
+def draw_grid(draw, img, interval=100, fill="black", line_width=1):
     width, height = img.size
     for x in range(0, width + 1, interval): # draws vertical grid lines across page
-        draw.line([(x, 0), (x, height)], fill=fill)
+        draw.line([(x, 0), (x, height)], fill=fill, width=line_width)
     for y in range(0, height + 1, interval): # draws horizontal grid lines across page
-        draw.line([(0, y), (width, y)], fill=fill)
+        draw.line([(0, y), (width, y)], fill=fill, width=line_width)
 
 def catmull_rom(p0, p1, p2, p3, alpha=0.5): # alpha defaults to 0.5 for smooth, non-looping curves
     # accepts 4 points (ndarrays) and calculates 4 new points for a cubic Bezier equation to draw the desired curve
@@ -32,7 +32,7 @@ def calculate_curve(p0, p1, p2, p3, alpha=0.5, steps=100):
     points = cubic_bezier_equation(t, b0, b1, b2, b3)
     return [tuple(pt) for pt in points.tolist()] # revert to tuples for type predictability
 
-def draw_curve(draw, control_points, fill="black", width=4, alpha=0.5, steps=100):
+def draw_curve(draw, control_points, fill="black", width=8, alpha=0.5, steps=500):
     if len(control_points) < 2: # we need at least 2 points to draw a curve between them
         return
     points = list(control_points) # create new variable to avoid mutating control_points
@@ -54,12 +54,12 @@ def main():
     args = parser.parse_args()
     filename = args.image_filename
 
-    width, height = 1584, 396
+    width, height = 3168, 792
     img = Image.new("RGB", (width, height), color=(250, 246, 238))
     draw = ImageDraw.Draw(img)
-    h1 = ImageFont.load_default(size=50)
-    h2 = ImageFont.load_default(size=30)
-    p = ImageFont.load_default(size=20)
+    h1 = ImageFont.load_default(size=100)
+    h2 = ImageFont.load_default(size=60)
+    p = ImageFont.load_default(size=40)
 
     """
 # STEP 3 from README.md: Uncomment this code (delete the triple quotes above and below)
@@ -71,13 +71,13 @@ def main():
         random_curve.append(random_point)
     draw_curve(draw, random_curve)
     for point in random_curve:
-        draw.circle(point, radius=6, fill="black")
+        draw.circle(point, radius=12, fill="black")
     img.save(filename)
     sys.exit(0)
     """
 
-    draw_grid(draw, img, 20, (228,228,228))
-    draw_grid(draw, img, 100, (174,174,174))
+    draw_grid(draw, img, 40, (228,228,228))
+    draw_grid(draw, img, 200, (174,174,174))
 
     # published Catmull-Rom test points (Matthias Geier's Splines in Euclidean Space and Beyond)
     test_raw = [(0, 0), (0, 0.5), (1.5, 1.5), (1.6, 1.5), (3, 0.2), (3, 0)]
@@ -85,36 +85,36 @@ def main():
     for point in test_raw:
         # scaled up and shifted horizontally for visibility
         # vertically inverted so y = 0 is at the bottom of the image
-        test_points.append((point[0] * 230 + 805, height - point[1] * 230))
+        test_points.append((point[0] * 460 + 1610, height - point[1] * 460))
     # plot out three curves with alpha = 0, 0.5, and 1 for demo purposes
-    draw_curve(draw, test_points, "green", 6, 0, 1000)
-    draw_curve(draw, test_points, "blue", 6, 0.5, 1000)
-    draw_curve(draw, test_points, "red", 6, 1, 1000)
+    draw_curve(draw, test_points, "green", 8, 0, 2000)
+    draw_curve(draw, test_points, "blue", 8, 0.5, 2000)
+    draw_curve(draw, test_points, "red", 8, 1, 2000)
     # mark where the original control points were
     for point in test_points:
-        draw.circle(point, radius=6, fill="black")
+        draw.circle(point, radius=12, fill="black")
     # co-ordinate labels have to be manually entered to avoid overlaps with graph lines and visibility issues
-    draw.text((820, 365), f"{test_points[0]}", fill="black", font=p)
-    draw.text((685, 250), f"{test_points[1]}", fill="black", font=p)
-    draw.text((1013, 20), f"{test_points[2]}", fill="black", font=p)
-    draw.text((1183, 20), f"{test_points[3]}", fill="black", font=p)
-    draw.text((1360, 335), f"{test_points[4]}", fill="black", font=p)
-    draw.text((1380, 365), f"{test_points[5]}", fill="black", font=p)
+    draw.text((1640, 730), f"{test_points[0]}", fill="black", font=p)
+    draw.text((1370, 500), f"{test_points[1]}", fill="black", font=p)
+    draw.text((2026, 40), f"{test_points[2]}", fill="black", font=p)
+    draw.text((2366, 40), f"{test_points[3]}", fill="black", font=p)
+    draw.text((2720, 670), f"{test_points[4]}", fill="black", font=p)
+    draw.text((2760, 730), f"{test_points[5]}", fill="black", font=p)
 
     # draw a key
-    draw.text((1053, 201), "alpha values:", fill="black", font=p)
-    draw.rectangle([(1068, 239), (1088, 259)], fill="green", outline="black", width=2)
-    draw.text((1103, 234), "uniform (0)", fill="black", font=p)
-    draw.rectangle([(1068, 272), (1088, 292)], fill="blue", outline="black", width=2)
-    draw.text((1103, 267), "centripetal (0.5)", fill="black", font=p)
-    draw.rectangle([(1068, 305), (1088, 325)], fill="red", outline="black", width=2)
-    draw.text((1103, 300), "chordal (1)", fill="black", font=p)
+    draw.text((2106, 402), "alpha values:", fill="black", font=p)
+    draw.rectangle([(2136, 478), (2176, 518)], fill="green", outline="black", width=2)
+    draw.text((2206, 468), "uniform (0)", fill="black", font=p)
+    draw.rectangle([(2136, 544), (2176, 584)], fill="blue", outline="black", width=2)
+    draw.text((2206, 534), "centripetal (0.5)", fill="black", font=p)
+    draw.rectangle([(2136, 610), (2176, 650)], fill="red", outline="black", width=2)
+    draw.text((2206, 600), "chordal (1)", fill="black", font=p)
 
     # caption the image
-    draw.text((117, 23), "Catmull-Rom interpolator", fill="black", font=h1)
-    draw.text((187, 85), "written and rendered from scratch", fill="black", font=h2)
-    draw.text((447, 125), "using NumPy and Pillow", fill="black", font=h2)
-    draw.text((432, 182), "by Harry Su", fill="black", font=h2)
+    draw.text((234, 46), "Catmull-Rom interpolator", fill="black", font=h1)
+    draw.text((374, 170), "written and rendered from scratch", fill="black", font=h2)
+    draw.text((894, 250), "using NumPy and Pillow", fill="black", font=h2)
+    draw.text((864, 364), "by Harry Su", fill="black", font=h2)
 
     img.save(filename)
 
