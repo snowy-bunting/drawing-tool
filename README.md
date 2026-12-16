@@ -68,6 +68,12 @@ Delete the triple quotes (""") on the first and last lines of the code block.
 
 Run `python draw.py` in the terminal to see it automatically generate a curved line through a set of ten randomised points. You can run it repeatedly to keep generating new lines through new sets of randomised points.
 
+You should see something like this:
+
+![Example output: smooth curve passing through ten random points](./example_test.png)
+
+The black dots are the randomly generated points that the curve was made to pass through.
+
 4. Play around!
 
 To change what the program draws, go into `main()` in `draw.py` and add, edit, or remove draw commands. Don't forget to comment or remove `sys.exit(0)` from the code in Step 3!
