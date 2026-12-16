@@ -34,13 +34,13 @@ cd drawing-tool
 pip install -r requirements.txt
 ```
 
-2. Run the script (defaults to 'output/test.png' for export filename)
+2. Run the script (defaults to 'test.png' for export filename)
 
-Running the script as-is should produce the image at the top of this README.md file.
+Running the script as-is should produce the banner image at the top of this README.md file. All outputs appear in the "outputs/" directory.
 
 ```bash
 python draw.py
-python draw.py output/custom_output.png
+python draw.py custom_output.png
 ```
 
 3. Edit the script

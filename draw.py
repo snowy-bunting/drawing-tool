@@ -1,5 +1,6 @@
 import argparse
 import numpy as np
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 def draw_grid(draw, img, interval=100, fill="black", line_width=1):
@@ -50,13 +51,15 @@ def draw_curve(draw, control_points, fill="black", width=8, alpha=0.5, steps=500
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("image_filename", nargs="?", default="output/test.png", help="Name of file the generated image will export to")
+    parser.add_argument("image_filename", nargs="?", default="test.png", help="Name of file the generated image will export to")
     args = parser.parse_args()
-    filename = args.image_filename
+    filename = Path(f"outputs/{args.image_filename}")
+    filename.parent.mkdir(parents=True, exist_ok=True)
 
     width, height = 3168, 792
     img = Image.new("RGB", (width, height), color=(250, 246, 238))
     draw = ImageDraw.Draw(img)
+    # set these font styles for later use
     h1 = ImageFont.load_default(size=100)
     h2 = ImageFont.load_default(size=60)
     p = ImageFont.load_default(size=40)
