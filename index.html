@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Folio's Cubby | Art station</title>
+        <link rel="icon" type="image/png" href="favicon.png">
+        <link rel="stylesheet" href="css/art-station.css">
+    </head>
+    <body>
+        <div id="command-bar">
+            <div id="tab-buttons">
+                <button id="file">File</button>
+                <button id="edit">Edit</button>
+            </div>
+            <div id="tab-panel">
+                <div id="file-tab">
+                    <button id="new-image">New image</button>
+                    <button id="new-layer">New layer</button>
+                    <button id="download">Download</button>
+                    <button id="upload">Upload</button>
+                </div>
+                <div id="edit-tab">
+                    <button id="undo">Undo</button>
+                    <button id="redo">Redo</button>
+                </div>
+                <button id="close-panel">X</button>
+            </div>
+        </div>
+        <div id="workspace">
+            <div id="object-manager">
+            </div>
+            <div id="viewer">
+                <div id="start-message-overlay">
+                    <div id="start-message-wrapper">
+                        <h1>“An empty canvas is a living wonder.”&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h1>
+                        <h2 style="text-align: right;">— Wassily Kandinsky</h2>
+                        <p style="text-align: center;"><br>Click 'File' → 'New image' to start drawing.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="toolbar">
+                <div id="toolbar-submenu">
+                    <button id="close-submenu">X</button>
+                    <div id="draw-selector">
+                        <button id="direct">Direct</button>
+                        <button id="pen">Pen</button>
+                        <button id="pencil">Pencil</button>
+                        <button id="brush">Brush</button>
+                    </div>
+                    <div id="eraser-selector">
+                        <button id="standard">Standard</button>
+                        <button id="kneaded">Kneaded</button>
+                    </div>
+                    <div id="shape-selector">
+                        <button id="straight-line">Straight line</button>
+                        <button id="curved-line">Curved line</button>
+                        <button id="square">Square</button>
+                        <button id="rectangle">Rectangle</button>
+                        <button id="circle">Circle</button>
+                        <button id="polygon">Polygon</button>
+                        <button id="grid">Grid</button>
+                        <button id="scribble">Scribble</button>
+                    </div>
+                    <div id="color-palette">
+                        <div id="rainbow-palette">
+                            <button id="red">Red</button>
+                            <button id="green">Green</button>
+                            <button id="blue">Blue</button>
+                            <button id="yellow">Yellow</button>
+                            <button id="orange">Orange</button>
+                            <button id="brown">Brown</button>
+                            <button id="purple">Purple</button>
+                            <button id="pink">Pink</button>
+                        </div>
+                        <div id="grayscale-palette">
+                            <button id="white">White</button>
+                            <button id="gray">Grey</button>
+                            <button id="black">Black</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="toolbar-menu">
+                    <div id="tool-selector">
+                        <button id="draw" class="has-submenu">Draw</button>
+                        <button id="eraser" class="has-submenu">Eraser</button>
+                        <button id="text">Text</button>
+                        <button id="select">Select</button>
+                    </div>
+                    <div id="special-tool-selector">
+                        <button id="none">None</button>
+                        <button id="fill">Fill</button>
+                        <button id="shapes" class="has-submenu">Shapes</button>
+                    </div>
+                    <div id="size-selector">
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                        <input type="number" id="brush-size-input" min="1" max="50" value="5">
+                    </div>
+                    <div id="color-selector">
+                        <div id="color-choice-display">
+                            <input type="color" id="drawing-color" class="has-submenu" value="#000000">
+                            <input type="color" id="erasing-color" class="has-submenu" value="#FFFFFF">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="ribbon-container">
+            <div id="ribbon">
+                <div id="zoom-container">
+                    <div id="zoom-slider">
+                        <button id="zoom-out">-</button>
+                        <input type="range" id="zoom" min="10" max="500" value="100">
+                        <button id="zoom-in">+</button>
+                    </div>
+                    <input type="number" id="zoom-input" min="10" max="200" value="100">
+                </div>
+                <div id="action-buttons">
+                    <button id="ribbon-undo">Undo</button>
+                    <button id="ribbon-redo">Redo</button>
+                </div>
+            </div>
+        </div>
+        <script src="js/art-station.js"></script>
+    </body>
+</html>

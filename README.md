@@ -1,4 +1,6 @@
-# (WIP) Drawing software for custom images
+# Drawing software for custom images
+
+[![License: MIT](https://img.shields.io/github/license/snowy-bunting/drawing-tool)](LICENSE.txt)
 
 ![Example output: alternate parameterisations in Catmull-Rom splining](./assets/banner.png)
 
@@ -98,3 +100,7 @@ draw_curve(draw, [(0, 0), (50, 175), (175, 50), (200, 200)], (255,0,0), 3, 0.25)
 Hi! my name's Harry Su. Nice to meet you!
 
 [Meet me on LinkedIn](https://www.linkedin.com/in/harry-h-su/)
+
+## Licensing
+
+This project is licensed under the terms of the GNU General Public License.

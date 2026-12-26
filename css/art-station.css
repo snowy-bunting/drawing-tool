@@ -1,0 +1,239 @@
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background-color: cornsilk;
+    gap: 30px;
+}
+
+#tab-buttons {
+    position: relative;
+    display: flex;
+    z-index: 4;
+    padding: 5px 25px;
+    gap: 50px;
+    background-color: gainsboro;
+    border-radius: 0 0 15px 15px;
+}
+
+#tab-buttons button.active {
+    background-color: gray;
+}
+
+#tab-panel {
+    position: absolute;
+    transform: translateY(-20px);
+    z-index: 3;
+    width: 100dvw;
+    background-color: white;
+    border-radius: 0 0 15px 15px;
+}
+
+#tab-panel > div {
+    display: none;
+    width: fit-content;
+    margin-top: 20px;
+    padding: 5px 15px;
+    gap: 5px;
+}
+
+#tab-panel > div.active {
+    display: flex;
+}
+
+#tab-panel > div > button {
+    height: 100px;
+    width: 100px;
+}
+
+#close-panel {
+    display: none;
+    position: absolute;
+    top: 23px;
+    right: 3px;
+}
+
+#tab-panel:has(> div.active) #close-panel {
+    display: block;
+}
+
+#workspace {
+    position: relative;
+    flex: 1;
+    display: flex;
+    gap: 50px;
+}
+
+#object-manager {
+    width: fit-content;
+    min-width: 300px;
+    background-color: gainsboro;
+    border-radius: 0 15px 15px 0;
+}
+
+#viewer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black;
+}
+
+#start-message-overlay {
+    width: auto;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: whitesmoke;
+    opacity: 0.5;
+    backdrop-filter: blur(8px);
+}
+
+#start-message-wrapper {
+    width: fit-content;
+}
+
+#toolbar {
+    display: flex;
+}
+
+#toolbar-submenu {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transform: translateX(calc(-100% + 20px));
+    z-index: 1;
+    padding-right: 20px;
+    background-color: white;
+    border-radius: 15px 0 0 15px;
+}
+
+#close-submenu {
+    display: none;
+    align-self: flex-end;
+    margin-top: 3px;
+    margin-right: 3px;
+    width: fit-content;
+}
+
+#toolbar-submenu:has(> div.active) #close-submenu {
+    display: block;
+}
+
+#toolbar-submenu > div {
+    display: none;
+    grid-template-columns: 1fr;
+    margin: 15px;
+    margin-top: 3px;
+    gap: 5px;
+}
+
+#toolbar-submenu > div.active {
+    display: grid;
+}
+
+#shape-selector.active {
+    grid-template-columns: repeat(2, 1fr); /* too many buttons to fit in one column */
+}
+
+#toolbar-submenu > div > button {
+    height: 75px;
+    width: 75px;
+}
+
+#rainbow-palette {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+}
+
+#grayscale-palette {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+}
+
+#toolbar-menu {
+    width: fit-content;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 15px;
+    background-color: gainsboro;
+    border-radius: 15px 0 0 15px;
+}
+
+#toolbar-menu button.active {
+    background-color: gray;
+}
+
+#tool-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 5px;
+}
+
+#special-tool-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#size-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+#size-selector input[type="range"] {
+    writing-mode: vertical-lr;
+    direction: rtl;
+}
+
+#color-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#color-choice-display {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+#ribbon-container {
+    display: flex;
+    justify-content: center;
+}
+
+#ribbon {
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    padding: 10px 20px;
+    gap: 75px;
+    background-color: gainsboro;
+    border-radius: 15px 15px 0 0;
+}
+
+#zoom-container {
+    display: flex;
+    gap: 6px;
+}
+
+#zoom-slider {
+    display: flex;
+    gap: 2px;
+}
+
+#action-buttons {
+    display: flex;
+    gap: 20px;
+}
